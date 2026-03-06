@@ -1,0 +1,175 @@
+@startuml
+interface core.Placeable {
+~ boolean canPlace(int,int,GamePanel)
+}
+
+class core.GamePanel {
++ CopyOnWriteArrayList<DestructibleObject> objects
++ CopyOnWriteArrayList<Monster> monsters
++ ConcurrentHashMap<String,Player> otherPlayers
++ Set<String> pendingMonsterIDs
+- Canvas canvas
+- GraphicsContext gc
++ Player player
++ boolean isHost
+- InputHandler input
+- TileManager tileM
++ SoundManager sound
+- GameUI gameUI
++ BackgroundManager bg
++ NetworkManager networkManager
++ FishingHook hook
++ double camX
++ double zoomScale
+- int spawnTimer
+- int SPAWN_INTERVAL
++ int gameState
++ int MENU_STATE
++ int PLAY_STATE
+- MenuUI menuUI
+- SaveLoad saveLoad
++ WaveManager waveManager
++ <<Create>> GamePanel()
+- void setupPanel()
+- void setupGame()
++ void startGameLoop()
++ void shutdown()
+- void update()
+- void render()
+- void syncWithServer()
+- void handleAutoSpawn()
++ Point getPositionOnMouse()
++ void spawnMonsterFromNetwork(String,String,int,int)
++ void updateRemotePlayer(String,int,int)
++ void removeRemotePlayer(String)
++ void interact()
++ boolean randomSpawnMonster()
++ void handleMonsterMoveFromNetwork(String,int,int,double,int,boolean)
++ void loadLevel(String)
++ InputHandler getInput()
++ void updateCamera()
++ boolean hasBlockAt(int,int)
++ void resetGame()
+}
+
+
+class core.InputHandler {
+- Set<KeyCode> pressedKeys
+- {static} KeyCode[] SLOT_KEYS
++ boolean up
++ boolean sprint
++ boolean roll
+- double mouseX
++ int selectedSlot
++ boolean respawn
++ boolean sprintToggle
+- boolean shiftWasPressed
++ boolean mouseClick
++ boolean mouseRight
++ long mouseLeftPressTime
++ long mouseRightPressTime
++ boolean cPressed
++ void bindKeys(Scene)
++ double getMouseX()
++ double getMouseY()
+- void updateFields()
+}
+
+
+class core.SoundManager {
+- HashMap<String,Media> sfx
+- HashMap<String,Double> sfxBaseVolume
+- MediaPlayer music
+- HashMap<String,Double> musicBaseVolume
+- double sfxVolume
+- double musicVolume
+- String path(String,String)
++ void loadSFX()
+- void load(String,String,double)
++ void play(String)
++ void loadMusic()
++ void playMusic(String)
+}
+
+
+class core.Main {
++ {static} GamePanel gamePanel
++ void start(Stage)
++ {static} void main(String[])
++ {static} void changeLevel(String)
+}
+
+
+class core.BackgroundManager {
+- GamePanel gp
+- Image[] sky
+- Image[] cloud
+- Image[] dune
+- Image[] sand
+- Image[] sun
+- double skyX
+- double cloudX
+- double duneX
+- double sandX
++ int stage
++ <<Create>> BackgroundManager(GamePanel)
+- void loadAll()
++ void setStage(int)
++ void update()
+- void drawLoop(GraphicsContext,Image,double)
+- void drawSun(GraphicsContext)
++ void drawBack(GraphicsContext)
++ void drawSand(GraphicsContext)
+- Image loadImg(String)
+}
+
+
+interface core.Trap {
+~ void intersac(GamePanel,Entity,DestructibleObject)
+}
+
+class core.CollisionChecker {
++ {static} boolean checkTile(int,int,int,int)
++ {static} boolean checkObjects(int,int,int,int,GamePanel)
+}
+
+class core.WaveManager {
+- int currentStage
+- int currentBG
+- double timer
+- double calm_wave_timer
+- double harsh_wave_timer
++ FishingGauge mini
++ boolean now
+- long lastUpdateTime
+- GamePanel gp
+- int spawnTarget
++ <<Create>> WaveManager(GamePanel)
++ void update()
+- void startNextWave()
++ int getTimerInSeconds()
++ int getCurrentStage()
+}
+
+
+class core.Config {
++ {static} int sizeWindowX
++ {static} int sizeWindowY
++ {static} int tileSize
++ {static} int INVENTORY_SLOTS
++ {static} int WATER_TILE_ID
++ {static} int maxWorld
++ {static} double musicVolume
++ {static} double sfxVolume
++ {static} int[][] mapTileNum
++ {static} boolean isWaterTile(int,int)
++ int getSizeWindowY()
++ int getSizeWindowX()
+}
+
+
+
+
+javafx.scene.layout.Pane <|-- core.GamePanel
+javafx.application.Application <|-- core.Main
+@enduml

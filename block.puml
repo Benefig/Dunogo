@@ -1,0 +1,111 @@
+@startuml
+class EntityClass.Block.BlockRegistry {
++ {static} Map<String,BlockData> blockMap
++ {static} BlockData BoneWall
++ {static} BlockData BoneLadder
++ {static} BlockData BoneBlock
++ {static} BlockData BonePile
++ {static} BlockData BoneSpike
++ {static} BlockData BrickBlock
++ {static} BlockData BrickBrokenBlock
++ {static} BlockData BrickLadder
++ {static} BlockData BrickWall
++ {static} BlockData BrickBase
++ {static} BlockData BrickEye
++ {static} BlockData BrickBrokenEye
++ {static} BlockData CactusWall
++ {static} BlockData CactusLadder
++ {static} BlockData CactusPlank
++ {static} BlockData CactusTrunk
++ {static} BlockData CactusSpike
++ {static} BlockData CactusFlower
++ {static} BlockData CocoWoodWall
++ {static} BlockData CocoWoodLadder
++ {static} BlockData CocoWoodPlank
++ {static} BlockData CocoWoodLog
++ {static} BlockData CocoWoodLeaf
++ {static} BlockData RedWoodWall
++ {static} BlockData RedWoodLadder
++ {static} BlockData RedWoodPlank
++ {static} BlockData RedWoodLog
++ {static} BlockData RedWoodLeaf
++ {static} BlockData RedWoodChest
++ {static} BlockData TeakWoodWall
++ {static} BlockData TeakWoodLadder
++ {static} BlockData TeakWoodPlank
++ {static} BlockData TeakWoodLog
++ {static} BlockData TeakWoodLeaf
++ {static} BlockData TeakWoodChest
++ {static} BlockData BrownSand
++ {static} BlockData WhiteSand
++ {static} BlockData YellowSand
++ {static} BlockData BlueSand
++ {static} BlockData Glass
++ {static} BlockData BrokenGlass
++ {static} BlockData Chain
++ {static} BlockData Curtain
++ {static} BlockData BearTrap
++ {static} BlockData HangingLamp
++ {static} BlockData Lamp
++ {static} BlockData Landmine
++ {static} BlockData Spring
++ {static} BlockData TNT
+- {static} BlockData createWall(String,String,int)
+- {static} BlockData createBlock(String,String,int,int)
+- {static} BlockData createBlock(String,String,int,int,boolean)
+- {static} BlockData coverLadder(BlockData)
+- {static} BlockData coverBroken(BlockData)
+- {static} BlockData coverTrap(BlockData,int)
+- {static} BlockData coverLandmine(BlockData)
+- {static} BlockData coverBomb(BlockData,int,int)
+- {static} BlockData coverSand(BlockData)
+- {static} BlockData coverCactus(BlockData)
++ {static} void init()
+}
+
+
+class EntityClass.Block.BlockData {
++ String name
++ Image image
++ boolean hasCollision
++ boolean isLadder
++ boolean isWallLayer
++ boolean immuneToBomb
++ int contactDamageMult
++ int durability
++ int power
++ int thorn
++ int bomra
++ Placeable validator
++ Trap trap
++ <<Create>> BlockData(String,String,Placeable)
++ String getName()
+}
+
+
+class EntityClass.Block.LootManager {
+- {static} Map<Integer,LootTable> areaPools
++ {static} Void getLootForArea(int,Player,int)
+}
+
+
+class EntityClass.Block.LootTable {
+- List<LootEntry> entries
+- int totalWeight
+- Random random
++ void add(BlockData,int)
++ void dropRandomLoot(int,Player)
+}
+
+
+class EntityClass.Block.LootTable$LootEntry {
+~ BlockData data
+~ int weight
+~ <<Create>> LootEntry(BlockData,int)
+}
+
+
+
+
+EntityClass.Block.LootTable +.. EntityClass.Block.LootTable$LootEntry
+@enduml

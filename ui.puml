@@ -1,0 +1,29 @@
+@startuml
+class ui.GameUI {
+~ GamePanel gp
++ <<Create>> GameUI(GamePanel)
++ void draw(GraphicsContext)
+- void drawHPBar(GraphicsContext)
+- void drawHotbar(GraphicsContext)
+- void drawFishingCharge(GraphicsContext)
++ void drawTimer(GraphicsContext)
+}
+
+
+class ui.MenuUI {
+~ GamePanel gp
+~ Rectangle2D startButton
+~ Image jojo
+~ Image bg
+~ Image startBtn
+~ boolean hoverStart
+~ double charOffset
+~ double charTarget
++ <<Create>> MenuUI(GamePanel)
++ void mouseMove(Point)
++ void draw(GraphicsContext)
++ void click(Point)
+}
+
+
+@enduml

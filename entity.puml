@@ -1,0 +1,339 @@
+@startuml
+class EntityClass.MonsterClass.Monster {
+- int detectionRange
+- int wanderTimer
+- int randomDirX
+- int randomDirY
+- Random random
++ <<Create>> Monster(int,int,int,int,int,int,int)
++ void update(GamePanel,NetworkManager)
+- void chasePlayer(double,double)
+- void wander()
++ void draw(GraphicsContext,Player)
+}
+
+
+class EntityClass.MonsterClass.FishMonster {
+- double verticalVelocity
+- double GRAVITY
+- double JUMP_FORCE
+- double HORIZONTAL_BOOST
+- int swim
+- double visualRotation
+- double squashAmount
+- int attackCooldown
+- boolean isJumping
+- int jumpCooldown
+- int currentDirX
+- int transmitCounter
+- Image fish
++ <<Create>> FishMonster(int,int,int,int,int,int,int)
+- Image loadImage(String)
++ void update(GamePanel,NetworkManager)
+- boolean hasObstacleInJumpPath(Player,GamePanel)
+- void applyFishPhysics(GamePanel)
+- void destroyEverythingItTouches(GamePanel)
+- boolean inWater()
+- boolean inWater(int,int)
++ void draw(GraphicsContext,Player)
++ void updateFromNetwork(int,int,double,int,boolean)
+- double getDistanceTo(Player)
++ void takeDamage(int,Entity,GamePanel)
+}
+
+
+class EntityClass.PlayerClass.Player {
++ ArrayList<Item> item
++ GamePanel gp
++ int holdItem
++ boolean faceRight
++ PlayerState state
+- Image idleSheet
+- Image descend
+- Image fishP
+- double verticalVelocity
+- double GRAVITY
+- double JUMP_FORCE
+- boolean wasInAir
++ int spriteCounter
++ int spriteNum
+- int totalFrames
++ boolean isAttacking
+- long lastStepSound
+- boolean jumpPressedLastFrame
++ <<Create>> Player(int,int,int,int,int,int,int,GamePanel)
+# void loadSprites()
+- Image loadImage(String)
++ void move(boolean,boolean,boolean,boolean)
+- boolean isControlLocked()
+- void handleInput(boolean,boolean,boolean)
+- void applyGravity()
+- void applyVerticalPhysics()
++ void updateAnimation()
+- void updateSpriteFrame()
+- void handleAnimationEnd()
++ void changeState(PlayerState)
+- int getAnimSpeed()
+- void setSheetByState()
+- boolean isOnGround()
+- boolean isRollingState()
+- void checkStuck()
++ void takeDamage(int,Entity,GamePanel)
+- void applyKnockback(Entity,int)
++ void draw(GraphicsContext)
+- void drawHealthBar(GraphicsContext,double,double)
++ Item getHoldingItem()
++ void respawn(int,int)
++ int getHoldItem()
++ void addItem(Item)
+}
+
+
+class EntityClass.DestructibleObject.DestructibleObject {
++ Image image
++ Rectangle2D solidArea
++ BlockData block
++ boolean bombing
+- int bombFrame
+- int MAX_BOMB_FRAMES
+- boolean invincible
+- int invincibilityCounter
+- int INVINCIBILITY_TIME
++ <<Create>> DestructibleObject(int,int,BlockData)
++ void applyDamageToEntity(String,int)
++ void update(GamePanel)
++ void updateTrap(GamePanel)
++ void draw(GraphicsContext,Player,GamePanel)
++ void takeDamage(int,Entity,GamePanel)
+- void updateBombStatus(GamePanel)
+- void drawExplosionEffect(GraphicsContext)
+}
+
+
+enum EntityClass.PlayerClass.PlayerState {
++  IDLE
++  WALK
++  RUN
++  ROLL
++  ROLL_F
++  ROLL_E
++  HURT
++  DESCEND
++  ASCEND
++  JUMP
++  FALL
++  FALLE
++  ATTACK1
++  ATTACK2
++  FISHP
++  FISH
++  FISHD
++  FISHI
++  FISHE
++  REELL
++  REELO
+}
+
+class EntityClass.Item.FishingHook {
++ boolean inWater
++ boolean alive
++ boolean pullingBack
++ boolean hitObject
++ boolean destroyedOnPull
+- double dirX
+- double dirY
+- double traveled
+- int maxDistance
+- int targetX
+- Player player
++ DestructibleObject hookedObject
+- double GRAVITY
++ boolean pullBlockMode
++ boolean dashMode
++ FishingGauge minigame
++ Monster hookedMonster
++ Image bait
++ <<Create>> FishingHook(int,int,double,double,int,Player,GamePanel)
++ void update(GamePanel)
+- void moveProjectile()
+- void checkWorldCollision(GamePanel)
+- void checkObjectCollision(GamePanel)
++ void pullBack(GamePanel)
+- void updatePullBack(GamePanel)
++ void updateDash(GamePanel)
++ void drawFishingLine(GraphicsContext,Player,GamePanel)
+}
+
+
+class EntityClass.Item.Block {
++ BlockData blockData
++ <<Create>> Block(BlockData)
++ void use(InputHandler,GamePanel)
+}
+
+
+class EntityClass.MonsterClass.Plasom {
+- Image idle
+- int state
+- int spriteCounter
+~ Image currentSheet
+- double verticalVelocity
+- double GRAVITY
+- double JUMP_FORCE
+- double HORIZONTAL_BOOST
+- int swim
+- double visualRotation
+- boolean isJumping
+- int currentDirX
+- int totalJump
+~ GamePanel gp
+- int cdWalk
+- double jumpscale
+- int cdDestroy
+~ double distance
+- boolean invincible
+- int invincibilityCounter
+- int INVINCIBILITY_TIME
++ <<Create>> Plasom(int,int,GamePanel)
+# void loadSprites()
+- Image loadImage(String)
++ void update(GamePanel,NetworkManager)
+- void roamWhenFar()
+- boolean hasObstacleInJumpPath(Player,GamePanel)
+- void applyFishPhysics(GamePanel)
+- void destroyEverythingItTouches(GamePanel)
++ void updateAnimation()
+- void updateSpriteFrame()
+- void handleAnimationEnd()
++ void changeState(int)
+- int getAnimSpeed()
+- boolean inWater(int,int)
+- void setSheetByState()
++ void draw(GraphicsContext,Player)
+- void startJumpPhysics()
++ void takeDamage(int,Entity,GamePanel)
+}
+
+
+class EntityClass.Item.Item {
++ String name
+# long pressTime
+# boolean isCharging
++ Image image
++ int type
++ int amount
++ int maxStackSize
++ long lastCastTime
++ long COOLDOWN_MS
++ <<Create>> Item(String)
++ void use(InputHandler,GamePanel)
+# boolean isPrimaryUseReady(InputHandler)
+# void markUseTime()
+# void loadImageOrLog(String,String)
+# PlacementTarget getPlacementTarget(GamePanel)
+# boolean isWithinMap(PlacementTarget)
++ void decreaseAmount(Player)
+}
+
+
+class EntityClass.Item.Item$PlacementTarget {
++ int snappedX
++ int snappedY
++ int col
++ int row
+- <<Create>> PlacementTarget(int,int,int,int)
+}
+
+
+class EntityClass.Item.FishRod {
+- boolean isCharging
+- long pressTime
+- long lastMeleeAttackMs
+- {static} long COMBO_WINDOW_MS
+- {static} double MAX_CHARGE_TIME
+- {static} int MIN_BLOCK
+- {static} int MAX_BLOCK
++ <<Create>> FishRod(String)
++ void use(InputHandler,GamePanel)
+- void castHook(GamePanel,int,long)
+- void meleeAttack(GamePanel)
++ int getBlocksFromCharge(long)
++ boolean isCharging()
++ double getChargePercent()
+}
+
+
+class EntityClass.Entity {
+# int positionX
+# int positionY
+# int hp
+# int speed
+# int sizeX
+# int sizeY
+# int power
+# int maxHp
++ boolean alive
++ String id
++ int type
++ String networkID
++ <<Create>> Entity(int,int,int,int,int,int,int)
++ void takeDamage(int,Entity,GamePanel)
++ void applyDamageToEntity(String,int)
++ boolean isColliding(int,int,boolean)
+- boolean checkSolid(int,int,boolean)
++ boolean isCollidingWithAnyObject(int,int,GamePanel,Boolean)
++ Point findNearestEmptyTile(int,int,int,boolean)
+# void movePixelByPixel(int,int)
++ javafx.geometry.Rectangle2D getBounds()
++ int getPositionX()
++ void setPositionX(int)
++ void setHp(int)
++ int getHp()
++ int getPositionY()
++ int getSpeed()
++ void setPositionY(int)
++ void setSpeed(int)
++ int getPower()
++ void setPower(int)
++ void setSizeX(int)
++ void setSizeY(int)
++ int getSizeX()
++ int getSizeY()
++ int getMaxHp()
++ void setMaxHp(int)
+}
+
+
+class EntityClass.Item.FishingGauge {
+~ GamePanel gp
++ double pos
++ boolean holding
++ boolean active
++ int luck
++ double speed
++ double greenStart
++ double greenEnd
+- long lastUpdateTime
+- double successTime
++ double REQUIRED_TIME
++ void start(GamePanel)
++ void stop()
++ void update()
++ boolean isSuccess()
++ boolean free()
++ void draw(GraphicsContext)
+}
+
+
+
+
+EntityClass.Entity <|-- EntityClass.MonsterClass.Monster
+EntityClass.MonsterClass.Monster <|-- EntityClass.MonsterClass.FishMonster
+EntityClass.Entity <|-- EntityClass.PlayerClass.Player
+EntityClass.Entity <|-- EntityClass.DestructibleObject.DestructibleObject
+EntityClass.Entity <|-- EntityClass.Item.FishingHook
+EntityClass.Item.Item <|-- EntityClass.Item.Block
+EntityClass.MonsterClass.Monster <|-- EntityClass.MonsterClass.Plasom
+EntityClass.Item.Item +.. EntityClass.Item.Item$PlacementTarget
+EntityClass.Item.Item <|-- EntityClass.Item.FishRod
+@enduml

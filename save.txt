@@ -1,0 +1,5 @@
+#Game Save Data
+#Thu Mar 05 21:17:38 GMT+07:00 2026
+playerHP=100
+playerX=1424
+playerY=531

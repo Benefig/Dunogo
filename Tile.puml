@@ -1,0 +1,12 @@
+@startuml
+class Tile.TileManager {
+~ Image[] tileImages
++ <<Create>> TileManager()
++ void loadTileImages()
++ void draw(GraphicsContext,Player,GamePanel)
++ void loadMap(String,GamePanel)
++ void generateAndSaveMap(String,int,int)
+}
+
+
+@enduml
