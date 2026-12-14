@@ -114,7 +114,7 @@ case "$( uname )" in                #(
   NONSTOP* )        nonstop=true ;;
 esac
 
-CLASSPATH=$APP_HOME/lib/myGame-1-with-sources.jar:$APP_HOME/lib/javafx-fxml-24.0.1-win.jar:$APP_HOME/lib/javafx-web-24.0.1-win.jar:$APP_HOME/lib/javafx-controls-24.0.1-win.jar:$APP_HOME/lib/javafx-media-24.0.1-win.jar:$APP_HOME/lib/javafx-swing-24.0.1-win.jar:$APP_HOME/lib/javafx-graphics-24.0.1-win.jar:$APP_HOME/lib/javafx-base-24.0.1-win.jar
+CLASSPATH=$APP_HOME/lib/myGame-1.jar:$APP_HOME/lib/javafx-fxml-24.0.1-win.jar:$APP_HOME/lib/javafx-web-24.0.1-win.jar:$APP_HOME/lib/javafx-controls-24.0.1-win.jar:$APP_HOME/lib/javafx-media-24.0.1-win.jar:$APP_HOME/lib/javafx-swing-24.0.1-win.jar:$APP_HOME/lib/javafx-graphics-24.0.1-win.jar:$APP_HOME/lib/javafx-base-24.0.1-win.jar
 
 
 # Determine the Java command to use to start the JVM.
@@ -202,7 +202,7 @@ fi
 
 
 # Add default JVM options here. You can also use JAVA_OPTS and MY_GAME_OPTS to pass JVM options to this script.
-DEFAULT_JVM_OPTS=""
+DEFAULT_JVM_OPTS='"--module-path" "C:/Users/ANOMALOCARISU 01/Downloads/Gradle/openjfx-24.0.1_windows-x64_bin-sdk/javafx-sdk-24.0.1/lib" "--add-modules" "javafx.controls,javafx.fxml,javafx.graphics,javafx.media,javafx.web,javafx.swing" "--enable-native-access=javafx.graphics,javafx.media"'
 
 # Collect all arguments for the java command:
 #   * DEFAULT_JVM_OPTS, JAVA_OPTS, and optsEnvironmentVar are not allowed to contain shell fragments,

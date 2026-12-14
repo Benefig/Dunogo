@@ -36,7 +36,7 @@ set APP_HOME=%DIRNAME%..
 for %%i in ("%APP_HOME%") do set APP_HOME=%%~fi
 
 @rem Add default JVM options here. You can also use JAVA_OPTS and MY_GAME_OPTS to pass JVM options to this script.
-set DEFAULT_JVM_OPTS=
+set DEFAULT_JVM_OPTS="--module-path" "C:/Users/ANOMALOCARISU 01/Downloads/Gradle/openjfx-24.0.1_windows-x64_bin-sdk/javafx-sdk-24.0.1/lib" "--add-modules" "javafx.controls,javafx.fxml,javafx.graphics,javafx.media,javafx.web,javafx.swing" "--enable-native-access=javafx.graphics,javafx.media"
 
 @rem Find java.exe
 if defined JAVA_HOME goto findJavaFromJavaHome
@@ -70,7 +70,7 @@ goto fail
 :execute
 @rem Setup the command line
 
-set CLASSPATH=%APP_HOME%\lib\myGame-1-with-sources.jar;%APP_HOME%\lib\javafx-fxml-24.0.1-win.jar;%APP_HOME%\lib\javafx-web-24.0.1-win.jar;%APP_HOME%\lib\javafx-controls-24.0.1-win.jar;%APP_HOME%\lib\javafx-media-24.0.1-win.jar;%APP_HOME%\lib\javafx-swing-24.0.1-win.jar;%APP_HOME%\lib\javafx-graphics-24.0.1-win.jar;%APP_HOME%\lib\javafx-base-24.0.1-win.jar
+set CLASSPATH=%APP_HOME%\lib\myGame-1.jar;%APP_HOME%\lib\javafx-fxml-24.0.1-win.jar;%APP_HOME%\lib\javafx-web-24.0.1-win.jar;%APP_HOME%\lib\javafx-controls-24.0.1-win.jar;%APP_HOME%\lib\javafx-media-24.0.1-win.jar;%APP_HOME%\lib\javafx-swing-24.0.1-win.jar;%APP_HOME%\lib\javafx-graphics-24.0.1-win.jar;%APP_HOME%\lib\javafx-base-24.0.1-win.jar
 
 
 @rem Execute myGame

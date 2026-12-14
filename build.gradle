@@ -36,6 +36,14 @@ javafx {
 
 application {
     mainClass = 'core.Main' // path to your main class
+
+    applicationDefaultJvmArgs = [
+            '--module-path',
+            'C:/Users/ANOMALOCARISU 01/Downloads/Gradle/openjfx-24.0.1_windows-x64_bin-sdk/javafx-sdk-24.0.1/lib',
+            '--add-modules',
+            'javafx.controls,javafx.fxml,javafx.graphics,javafx.media,javafx.web,javafx.swing',
+            '--enable-native-access=javafx.graphics,javafx.media'
+    ]
 }
 
 run {
@@ -70,7 +78,7 @@ jar {
     from sourceSets.main.output
 
     // Include source code
-    from sourceSets.main.allSource
+    // from sourceSets.main.allSource
 
     // Make it executable by setting the main class
     manifest {
@@ -81,5 +89,6 @@ jar {
     }
 
     // Set archive name
-    archiveFileName = "${project.name}-${project.version}-with-sources.jar"
+    // archiveFileName = "${project.name}-${project.version}-with-sources.jar"
+    archiveFileName = "${project.name}-${project.version}.jar"
 }
