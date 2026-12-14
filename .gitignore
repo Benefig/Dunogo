@@ -47,3 +47,10 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+# Packaged application
+release/
+
+# Gradle generated files
+.gradle/
+build/
