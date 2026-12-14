@@ -49,12 +49,12 @@ public class LootManager {
         DreadDockPool.add(BlockRegistry.TeakWoodLog,3);
         DreadDockPool.add(BlockRegistry.RedWoodLog,3);
         DreadDockPool.add(BlockRegistry.Curtain,3);
-        DreadDockPool.add(BlockRegistry.RedWoodLadder,3);
-        DreadDockPool.add(BlockRegistry.TeakWoodLadder,3);
+        DreadDockPool.add(BlockRegistry.RedWoodLadder,2);
+        DreadDockPool.add(BlockRegistry.TeakWoodLadder,2);
         DreadDockPool.add(BlockRegistry.RedWoodPlank,2);
         DreadDockPool.add(BlockRegistry.TeakWoodPlank,3);
-        DreadDockPool.add(BlockRegistry.Glass,1);
-        DreadDockPool.add(BlockRegistry.BrokenGlass,1);
+        DreadDockPool.add(BlockRegistry.Glass,3);
+        DreadDockPool.add(BlockRegistry.BrokenGlass,3);
         DreadDockPool.add(BlockRegistry.RedWoodLeaf,1);
         DreadDockPool.add(BlockRegistry.RedWoodWall,2);
         DreadDockPool.add(BlockRegistry.TeakWoodLeaf,1);
@@ -86,8 +86,8 @@ public class LootManager {
         GreenHousePool.add(BlockRegistry.CocoWoodPlank,3);
         GreenHousePool.add(BlockRegistry.CocoWoodLadder,3);
         GreenHousePool.add(BlockRegistry.CactusWall,2);
-        GreenHousePool.add(BlockRegistry.Glass,2);
-        GreenHousePool.add(BlockRegistry.BrokenGlass,2);
+        GreenHousePool.add(BlockRegistry.Glass,3);
+        GreenHousePool.add(BlockRegistry.BrokenGlass,3);
         GreenHousePool.add(BlockRegistry.CocoWoodWall,2);
         GreenHousePool.add(BlockRegistry.CocoWoodLeaf,1);
         GreenHousePool.add(BlockRegistry.YellowSand, 1);
